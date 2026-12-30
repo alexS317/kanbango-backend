@@ -14,6 +14,8 @@
 
   <p align="center">
     Project and task management application with collaborative features.
+        <br />
+        <a href="https://github.com/alexS317/kanbango-frontend"><strong>Frontend repository</strong></a>
     <br />
   </p>
 </div>
