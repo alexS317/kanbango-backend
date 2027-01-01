@@ -34,12 +34,16 @@ class BoardSeeder extends Seeder
                     BoardMember::factory()->recycle([$board, $otherUser])->create();
                 }
 
-                $defaultCategories = (array) explode(',', env('DEFAULT_BOARD_CATEGORIES'));
+                $defaultCategories = array_map(
+                    fn ($category) => explode(',', trim($category, '[]')),
+                    explode(';', env('DEFAULT_BOARD_CATEGORIES'))
+                );
 
                 foreach ($defaultCategories as $index => $category) {
                     BoardCategory::factory()->recycle($board)->create([
-                        'name' => str_replace('_', ' ', $category),
+                        'name' => str_replace('_', ' ', $category[0]),
                         'position' => $index,
+                        'color' => "#$category[1]",
                     ]);
                 }
             }

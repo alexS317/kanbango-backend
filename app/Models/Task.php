@@ -8,7 +8,7 @@ use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 
-#[Fillable(['board_id', 'created_by', 'assigned_to', 'title', 'description', 'category_id'])]
+#[Fillable(['board_id', 'created_by', 'assigned_to', 'title', 'description', 'due_date', 'category_id'])]
 class Task extends Model
 {
     /** @use HasFactory<TaskFactory> */

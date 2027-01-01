@@ -13,16 +13,14 @@
         {
           "name": "register",
           "request": {
+            "auth": {
+              "type": "noauth"
+            },
             "method": "POST",
-            "header": [
-              {
-                "key": "Authorization",
-                "value": ""
-              }
-            ],
+            "header": [],
             "body": {
               "mode": "raw",
-              "raw": "{\r\n    \"name\": \"Jane Doe\",\r\n    \"email\": \"hello@example.net\",\r\n    \"password\": \"password\",\r\n    \"password_confirmation\": \"password\"\r\n}",
+              "raw": "{\r\n    \"name\": \"Jane Doe\",\r\n    \"email\": \"jane.doe@example.net\",\r\n    \"password\": \"password\",\r\n    \"password_confirmation\": \"password\"\r\n}",
               "options": {
                 "raw": {
                   "language": "json"
@@ -44,16 +42,14 @@
         {
           "name": "login",
           "request": {
+            "auth": {
+              "type": "noauth"
+            },
             "method": "POST",
-            "header": [
-              {
-                "key": "Authorization",
-                "value": ""
-              }
-            ],
+            "header": [],
             "body": {
               "mode": "raw",
-              "raw": "{\r\n    \"email\": \"wkerluke@example.org\",\r\n    \"password\": \"password\"\r\n}",
+              "raw": "{\r\n    \"email\": \"jane.doe@example.net\",\r\n    \"password\": \"password\"\r\n}",
               "options": {
                 "raw": {
                   "language": "json"
@@ -485,7 +481,7 @@
             "header": [],
             "body": {
               "mode": "raw",
-              "raw": "{\r\n    \"name\": \"Testing\"\r\n}",
+              "raw": "{\r\n    \"name\": \"Testing\",\r\n    \"color\": \"#8E51FF\"\r\n}",
               "options": {
                 "raw": {
                   "language": "json"
@@ -542,7 +538,7 @@
             "header": [],
             "body": {
               "mode": "raw",
-              "raw": "{\r\n    \"position\": 2\r\n}",
+              "raw": "{\r\n    \"position\": 3\r\n}",
               "options": {
                 "raw": {
                   "language": "json"
@@ -591,7 +587,7 @@
       "name": "tasks",
       "item": [
         {
-          "name": "boards{id}/tasks",
+          "name": "boards/{id}/tasks",
           "request": {
             "method": "GET",
             "header": [],
@@ -610,7 +606,7 @@
           "response": []
         },
         {
-          "name": "boards{id}/tasks/{id}",
+          "name": "boards/{id}/tasks/{id}",
           "request": {
             "method": "GET",
             "header": [],
@@ -636,7 +632,7 @@
             "header": [],
             "body": {
               "mode": "raw",
-              "raw": "{\r\n    \"assigned_to\": null,\r\n    \"title\": \"Test task 2\",\r\n    \"description\": \"Testing task creation\",\r\n    \"category_id\": null\r\n}",
+              "raw": "{\r\n    \"assigned_to\": 4,\r\n    \"title\": \"Test task\",\r\n    \"description\": \"Testing task creation\",\r\n    \"due_date\": \"2027-03-01 09:00:00\",\r\n    \"category_id\": 21\r\n}",
               "options": {
                 "raw": {
                   "language": "json"
@@ -664,7 +660,7 @@
             "header": [],
             "body": {
               "mode": "raw",
-              "raw": "{\r\n    // \"assigned_to\": 2,\r\n    \"description\": \"This is a new description.\"\r\n}",
+              "raw": "{\r\n    // \"assigned_to\": 1\r\n    // \"description\": \"This is a new description.\"\r\n    \"due_date\": \"2027-01-01 09:00:00\"\r\n}",
               "options": {
                 "raw": {
                   "language": "json"
@@ -693,7 +689,7 @@
             "header": [],
             "body": {
               "mode": "raw",
-              "raw": "{\r\n    \"category_id\": 24\r\n}",
+              "raw": "{\r\n    \"category_id\": 30\r\n}",
               "options": {
                 "raw": {
                   "language": "json"

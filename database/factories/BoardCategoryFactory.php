@@ -20,8 +20,9 @@ class BoardCategoryFactory extends Factory
     {
         return [
             'board_id' => Board::factory(),
-            'name' => fake()->words(rand(0, 2), true),
+            'name' => fake()->optional()->words(rand(1, 2), true),
             'position' => fake()->randomNumber(),
+            'color' => fake()->optional()->hexColor(),
         ];
     }
 }

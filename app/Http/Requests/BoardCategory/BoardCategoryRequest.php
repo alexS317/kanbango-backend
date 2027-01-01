@@ -24,6 +24,7 @@ class BoardCategoryRequest extends FormRequest
     {
         return [
             'name' => 'nullable|string|max:255',
+            'color' => 'nullable|hex_color'
         ];
     }
 }

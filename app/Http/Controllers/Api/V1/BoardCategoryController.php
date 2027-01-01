@@ -43,6 +43,7 @@ class BoardCategoryController extends Controller
             'board_id' => $board->id,
             'name' => $validated['name'],
             'position' => $nextPosition,
+            'color' => $validated['color']
         ]);
 
         return new BoardCategoryResource($category);

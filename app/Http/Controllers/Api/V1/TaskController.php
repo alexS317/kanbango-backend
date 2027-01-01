@@ -54,6 +54,7 @@ class TaskController extends Controller
             'assigned_to' => $validated['assigned_to'],
             'title' => $validated['title'],
             'description' => $validated['description'],
+            'due_date' => $validated['due_date'],
             'category_id' => $validated['category_id'],
         ]);
 

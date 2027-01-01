@@ -22,7 +22,12 @@ class UserTaskResource extends JsonResource
             'assigned_to' => new UserResource($this->assignedTo),
             'title' => $this->title,
             'description' => $this->description,
-            'status' => $this->status?->name,
+            'due_date' => $this->due_date,
+            'status' => [
+                'id' => $this->status?->id,
+                'name' => $this->status?->name,
+                'color' => $this->status?->color,
+            ],
             'created_at' => $this->created_at,
             'updated_at' => $this->updated_at,
         ];

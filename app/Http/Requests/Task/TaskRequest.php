@@ -41,6 +41,7 @@ class TaskRequest extends FormRequest
             ],
             'title' => 'nullable|string|max:255',
             'description' => 'nullable|string',
+            'due_date' => 'nullable|date',
             'category_id' => 'nullable|integer',
         ];
     }

@@ -18,7 +18,7 @@ class BoardFactory extends Factory
     public function definition(): array
     {
         return [
-            'title' => fake()->words(2, true),
+            'title' => fake()->optional(0.8)->words(2, true),
         ];
     }
 }
